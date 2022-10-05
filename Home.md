@@ -3,17 +3,20 @@ Welcome to the fl-url wiki!
 
 # Doing Request with Client Certificate:
 
+```toml
+[dependencies]
+fl-url = { git="https://github.com/MyJetTools/fl-url.git", tag = "0.2.3", features=["with-client-cert"] }
+```
+
 ```rust
-#[cfg(test)]
-mod tests {
-    use std::{fs::File, io::Read};
 
-    use native_tls::Identity;
+use std::{fs::File, io::Read};
 
-    use crate::FlUrl;
+use native_tls::Identity;
 
-    #[tokio::test]
-    async fn test_client_certificate() {
+use crate::FlUrl;
+
+
         let mut cert_file = File::open("/Users/user/Downloads/client-cert.pfx").unwrap();
 
         let mut cert_content = Vec::new();
@@ -36,8 +39,5 @@ mod tests {
         let result = fl_url.get_body().await.unwrap();
 
         println!("Result: {}", std::str::from_utf8(&result).unwrap());
-    }
-}
-
 
 ```
